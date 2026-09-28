@@ -56,6 +56,18 @@ namespace ChedERP {
 
             return valor;
         }
+        static decimal LerDecimalPositivo()
+        {
+            decimal valor = LerDecimal();
+
+            while (valor <= 0){
+                Console.WriteLine("Digite um valor maior que zero: ");
+                valor = LerDecimal();
+            }
+            return valor;
+        }
+
+
         static void Pausar() {
             Console.WriteLine();
             Console.WriteLine("Pressione ENTER para continuar...");
@@ -116,10 +128,10 @@ namespace ChedERP {
                                 }
 
                                 Console.WriteLine("Qual o peso total do ingrediente em gramas?");
-                                decimal quantidadePacote = LerDecimal();
+                                decimal quantidadePacote = LerDecimalPositivo();
 
                                 Console.WriteLine("Qual o valor pago do ingrediente?");
-                                decimal precoIngrediente = LerDecimal();
+                                decimal precoIngrediente = LerDecimalPositivo();
 
                                 Ingrediente ingrediente = new Ingrediente(
                                     nomeIngrediente,
